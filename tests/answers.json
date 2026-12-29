@@ -1,0 +1,363 @@
+{
+ "wb": {
+  "prices": {
+   "unknown": {
+    "condition": "not_shown"
+   },
+   "products": [
+    {
+     "id": "152540730",
+     "title": "Кроссовки спортивные на платформе демисезонные",
+     "price": 1107,
+     "special_price": 1073,
+     "special_price_for": "wb_wallet",
+     "old_price": 2928,
+     "price_is_from": true,
+     "stock": 361,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4.8,
+     "review_count": 154379,
+     "brand": {
+      "name": "JOYCITY"
+     },
+     "seller": {
+      "name": "JOYCITY"
+     },
+     "image_urls": [
+      "https://basket-10.wbbasket.ru/vol1525/part152540/152540730/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/152540730/detail.aspx"
+    },
+    {
+     "id": "1313776942",
+     "title": "ПЛАСТИЛИНОВЫЙ Кружка с именем или прозвищем",
+     "price": 746,
+     "special_price": 723,
+     "special_price_for": "wb_wallet",
+     "old_price": 1784,
+     "price_is_from": false,
+     "stock": 36,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": null,
+     "review_count": 0,
+     "brand": null,
+     "seller": {
+      "name": "Нейро-Кружки"
+     },
+     "image_urls": [
+      "https://basket-45.wbbasket.ru/vol13137/part1313776/1313776942/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/1313776942/detail.aspx"
+    }
+   ]
+  },
+  "product": {
+   "unknown": {
+    "other_seller_count": "not_loaded",
+    "condition": "not_shown"
+   },
+   "products": [
+    {
+     "id": "152540730",
+     "title": "Кроссовки спортивные на платформе демисезонные",
+     "price": 1107,
+     "special_price": 1073,
+     "special_price_for": "wb_wallet",
+     "old_price": 2928,
+     "price_is_from": true,
+     "stock": 361,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4.8,
+     "review_count": 154379,
+     "brand": {
+      "name": "JOYCITY"
+     },
+     "seller": {
+      "name": "JOYCITY"
+     },
+     "category": {
+      "name": "Кроссовки"
+     },
+     "characteristics": {
+      "Цвет": "белый",
+      "Пол": "Женский"
+     },
+     "image_urls": [
+      "https://basket-10.wbbasket.ru/vol1525/part152540/152540730/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/152540730/detail.aspx",
+     "unknown": {
+      "axes": "not_shown"
+     }
+    }
+   ]
+  },
+  "search": {
+   "products_complete": false,
+   "next_cursor": "wb.AAAAAAAAAAAAAAAAtMzrVSOoZnRNGvSuO9KQ_3QJnZWeWQAMwEkkZgK1eoo6TGMG27z9rVuK1zHHy0CKXxWe6-qUh7qDgs7IpE63z5dFv4BVmtCJp9ZNn3yeYinH2E9Do03TGaVjNblFvfdWOW_BqNI8EVKh2YCbvqeLwehQNdCsMBT9nBF_bwdYRBPHzauX-BLTh6MPJtCG6YNmjK0Aypy0H29oiQdiujC5t1zSadxoQq1a2KlIr9nOKIfkIfxbBB56rDMLEFg",
+   "unknown": {
+    "condition": "not_shown",
+    "variants": "not_loaded"
+   },
+   "products": [
+    {
+     "id": "261715291",
+     "title": "Кружка pinterest",
+     "price": 634,
+     "special_price": 614,
+     "special_price_for": "wb_wallet",
+     "old_price": 1999,
+     "price_is_from": false,
+     "stock": 40,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 1078,
+     "brand": {
+      "name": "Rabbits Pause"
+     },
+     "seller": {
+      "name": "Rabbits Pause"
+     },
+     "image_urls": [
+      "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/261715291/detail.aspx",
+     "position": 1,
+     "sponsored": true,
+     "matches_query": true
+    },
+    {
+     "id": "2291381636",
+     "title": "Кружки для чая и кофе - подарок на новый год 2027",
+     "price": 2001,
+     "special_price": 1940,
+     "special_price_for": "wb_wallet",
+     "old_price": 7526,
+     "price_is_from": false,
+     "stock": 40,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4,
+     "review_count": 1,
+     "brand": {
+      "name": "Montserrat"
+     },
+     "seller": {
+      "name": "МАРКЕТСПЕЙС низких цен"
+     },
+     "image_urls": [
+      "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/2291381636/detail.aspx",
+     "position": 2,
+     "sponsored": true,
+     "matches_query": true
+    },
+    {
+     "id": "637519274",
+     "title": "Кружка новогодняя пинтерест с ложкой",
+     "price": 975,
+     "special_price": 945,
+     "special_price_for": "wb_wallet",
+     "old_price": 3250,
+     "price_is_from": false,
+     "stock": 40,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 1859,
+     "brand": {
+      "name": "PRETHOME"
+     },
+     "seller": {
+      "name": "PRETHOME"
+     },
+     "image_urls": [
+      "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/1.webp"
+     ],
+     "url": "https://www.wildberries.ru/catalog/637519274/detail.aspx",
+     "position": 3,
+     "sponsored": true,
+     "matches_query": true
+    }
+   ]
+  }
+ },
+ "ozon": {
+  "prices": {
+   "products": [
+    {
+     "id": "2843690447",
+     "title": "Пижама Eriman Time мужская с брюками новогодняя",
+     "special_price": 1202,
+     "old_price": 10000,
+     "price_is_from": false,
+     "stock": 214,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 28189,
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-9/20431172205.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/2843690447/",
+     "unknown": {
+      "price": "not_loaded",
+      "special_price_for": "not_loaded",
+      "brand": "not_loaded",
+      "options": "not_loaded",
+      "seller": "not_loaded"
+     }
+    },
+    {
+     "id": "6539482094",
+     "title": "Бокалы для шампанского 6 шт., 260 мл хрустальные GOOD SALE новогодние",
+     "special_price": 2428,
+     "old_price": 4502,
+     "price_is_from": false,
+     "stock": 284,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 17,
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-1/21938191777.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/6539482094/",
+     "unknown": {
+      "price": "not_loaded",
+      "special_price_for": "not_loaded",
+      "brand": "not_loaded",
+      "options": "not_loaded",
+      "seller": "not_loaded"
+     }
+    }
+   ]
+  },
+  "product": {
+   "products": [
+    {
+     "id": "6216642010",
+     "title": "Xiaomi Смартфон 18 Pro Ростест (EAC) 12/512 ГБ, Nano-SIM, eSIM, синий",
+     "price": 129990,
+     "special_price": 128690,
+     "special_price_for": "partner_banks",
+     "old_price": 139990,
+     "price_is_from": false,
+     "stock": 19,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 104,
+     "brand": {
+      "name": "Xiaomi"
+     },
+     "seller": {
+      "name": "Ozon"
+     },
+     "category": {
+      "name": "Смартфоны"
+     },
+     "characteristics": {
+      "Обязательные программы предустановлены": "Да",
+      "Диагональ экрана, дюймы": "6.4"
+     },
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-b/21519957323.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/6216642010/",
+     "unknown": {
+      "other_seller_count": "not_loaded"
+     }
+    }
+   ]
+  },
+  "search": {
+   "products_complete": false,
+   "next_cursor": "ozon.AAAAAAAAAAAAAAAAtMzjjyXIJnRBJTxAPcn7BwFzmN6MFpZg6fhGHstEMuzRtATQ-bm_nonAreUAu78bdAxW_9jvP2Jc_fvle7DSlGvIHr1RMhS35fuJ3Cp3F-mG-GrHZVx2fMu3zugYVwxN1MbDUDASwKiOXS-ULlG8JoOjackRQibL48p4cYjAwfVH5ZlaO7AlZxgq20sxOE_jzA2Wl6TKrPK9f7UJ7YTSxAyzWB26isvG1qNlbePdU-ZB1b6ihXjFoTf4P01oTtF_r1TWTwR1sihnoNFhx_5JqL5TKV5wC6mym0B5SrBnOVwCxrSFPEZIyfvNfB8TycVN60ks4lzaQU8nZceC2QqFHeKRzmdabO8-MnWd1lwv3zPQFn4rs9uNXhnicRZXhrnhZw4HcGjVKqElk23X9ipYQTCeGzULEB717CtqoFn4nCLpMdjwGM-B5NY",
+   "unknown": {
+    "total": "not_shown"
+   },
+   "products": [
+    {
+     "id": "6229033529",
+     "title": "Наушники беспроводные Pro 3 наушники с шумоподавлением для телефона",
+     "special_price": 1890,
+     "old_price": 15000,
+     "price_is_from": false,
+     "stock": 811,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 1320,
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-u/11392886514.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/6229033529/",
+     "position": 1,
+     "matches_query": true,
+     "unknown": {
+      "price": "not_loaded",
+      "special_price_for": "not_loaded",
+      "brand": "not_loaded",
+      "video_urls": "not_loaded"
+     }
+    },
+    {
+     "id": "2894771799",
+     "title": "Беспроводные наушники COMMO One 2.0, розовый, Яндекс Фабрика",
+     "special_price": 3198,
+     "old_price": 7269,
+     "price_is_from": false,
+     "stock": 72,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 2530,
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-g/21941491768.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/2894771799/",
+     "position": 2,
+     "matches_query": true,
+     "unknown": {
+      "price": "not_loaded",
+      "special_price_for": "not_loaded",
+      "brand": "not_loaded",
+      "video_urls": "not_loaded"
+     }
+    },
+    {
+     "id": "5744284661",
+     "title": "Tecno buds 4 Air White ECO Беспроводные наушники, белые",
+     "special_price": 1079,
+     "old_price": 1090,
+     "price_is_from": false,
+     "stock": 1250,
+     "stock_precision": "at_least",
+     "availability": "in_stock",
+     "rating": 4.9,
+     "review_count": 1327,
+     "brand": {
+      "name": "Tecno"
+     },
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-y/21315918634.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/5744284661/",
+     "position": 3,
+     "matches_query": true,
+     "unknown": {
+      "price": "not_loaded",
+      "special_price_for": "not_loaded",
+      "video_urls": "not_loaded"
+     }
+    }
+   ]
+  }
+ }
+}

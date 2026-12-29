@@ -1,4 +1,4 @@
-<a href="#установка"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cover-phone-dark.png"><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/cover-phone-light.png"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/cover-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="docs/cover-light.png"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cover-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/cover-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp"><img src="docs/cover-light.webp" width="100%" alt="Формула сама узнает цену на Ozon и Wildberries. Таблица: в строке формул =WB(), под ней зелёные ячейки с ценами трёх товаров"></picture></a>
+<a href="https://github.com/mpdata-dev/ozon-wildberries-google-sheets#установка"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cover-phone-dark.png"><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/cover-phone-light.png"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/cover-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="docs/cover-light.png"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cover-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/cover-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp"><img src="docs/cover-light.webp" width="100%" alt="Формула сама узнает цену на Ozon и Wildberries. Таблица: в строке формул =WB(), под ней зелёные ячейки с ценами трёх товаров"></picture></a>
 
 <h1 align="center">Цены Ozon и Wildberries в Google Таблице</h1>
 
@@ -6,19 +6,17 @@
   Дайте формуле артикулы, и рядом появятся цены, остатки и рейтинг с Ozon и Wildberries.
 </p>
 
-<p align="center"><a href="#установка"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/plate-dark.png"><img src="docs/plate-light.png" width="264" alt="Установить формулы"></picture></a></p>
+<p align="center"><a href="https://github.com/mpdata-dev/ozon-wildberries-google-sheets#установка"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/plate-dark.png"><img src="docs/plate-light.png" width="264" alt="Установить формулы"></picture></a></p>
 
 <p align="center"><a href="examples/primer.csv">Посмотреть пример таблицы</a></p>
 
-<a href="#как-написать-формулу"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/band-phone-dark.png"><source media="(max-width: 600px)" srcset="docs/band-phone-light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/band-dark.png"><img src="docs/band-light.png" width="100%" alt="=WB() товары Wildberries, =OZON() товары Ozon, =WB_SEARCH() поиск Wildberries, =OZON_SEARCH() поиск Ozon"></picture></a>
+<a href="https://github.com/mpdata-dev/ozon-wildberries-google-sheets#как-написать-формулу"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/band-phone-dark.png"><source media="(max-width: 600px)" srcset="docs/band-phone-light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/band-dark.png"><img src="docs/band-light.png" width="100%" alt="=WB() товары Wildberries, =OZON() товары Ozon, =WB_SEARCH() поиск Wildberries, =OZON_SEARCH() поиск Ozon"></picture></a>
 
 ## Что умеют формулы
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/strip-1-phone-dark.png"><source media="(max-width: 600px)" srcset="docs/strip-1-phone-light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/strip-1-dark.png"><img src="docs/strip-1-light.png" width="100%" alt=""></picture>
 
 ### Получить цены без копирования
-
-Обычно цены переносят в таблицу руками: открыли карточку, скопировали, вставили. Это долго и скучно.
 
 Формула сама прочитает карточки по списку артикулов и поставит цены рядом. Одной хватит на весь столбец:
 
@@ -72,7 +70,7 @@
 2. Откройте файл [`formulas.gs`](formulas.gs), нажмите **Copy raw file** над кодом, вставьте скопированное в редактор и нажмите **Сохранить**.
 3. Обновите страницу с таблицей. Рядом со «Справкой» появится меню **Ozon и WB**. [Создайте ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets) и вставьте его через **Ozon и WB → Вставить ключ**.
 
-Данные даёт наш сервис [MPData](https://mpdata.dev?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets). Бесплатно 1 000 кредитов в месяц, без карты. Этого хватит, чтобы 10 раз прочитать 100 товаров Wildberries.
+Данные даёт наш сервис [MPData](https://mpdata.dev?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets). 1 000 кредитов в месяц бесплатно, без карты.
 
 <details>
 <summary><b>Google пишет «Специалисты Google не проверяли это приложение»</b></summary>
@@ -185,8 +183,8 @@
 <details>
 <summary><b>Как не потратить лишнее</b></summary>
 
-- Через 6 часов любая правка списка читает его заново целиком. Если раз в день добавлять артикул к 100 товарам, 1 000 кредитов кончится за 10 дней. Чтобы этого не было, скопируйте готовые строки, вставьте их через **Правка → Специальная вставка → Только значения**, а новые артикулы читайте отдельной формулой.
-- Для Ozon берите все поля одной формулой. Две формулы на 100 товаров, сначала `цена по карте`, потом `цена`, стоят 400 кредитов, а одна с обоими полями 300.
+- Через 6 часов любая правка списка читает его заново целиком. Чтобы этого не было, скопируйте готовые строки, вставьте их через **Правка → Специальная вставка → Только значения**, а новые артикулы читайте отдельной формулой.
+- Для Ozon берите все поля одной формулой.
 - Если вы уже искали 100 строк, поиск того же запроса на 10 строк возьмёт сохранённые данные бесплатно.
 - Чтобы прочитать весь список заново, поменяйте **обновить** или выберите **Ozon и WB → Очистить сохранённые данные**, а потом измените формулу. Кредиты спишутся за весь список.
 - Если товара нет или поиск пуст, первые 100 таких ответов за день бесплатны, дальше по кредиту.
@@ -198,7 +196,7 @@
 
 Google отводит формуле 30 секунд, поэтому большой список читается частями. Если внизу написано «не успели прочитать», поменяйте в формуле `A2:A100` на `A2:A101`: она дочитает остальное, а за прочитанное кредиты второй раз не спишутся. В одной таблице держите до 800 товаров, остальные вынесите в другую.
 
-Цену для всех на Ozon берите частями по 10–15 товаров: на бесплатном тарифе за 10 секунд можно прочитать 10 карточек. С полем `цена по карте` за один запрос приходит 12 товаров.
+Цену для всех на Ozon берите частями до 20 товаров: на бесплатном тарифе за 10 секунд можно прочитать 20 карточек. С полем `цена по карте` за один запрос приходит 12 товаров.
 
 </details>
 
@@ -221,7 +219,7 @@ Google отводит формуле 30 секунд, поэтому больш�
 | Текст | Что делать |
 |---|---|
 | MPData не принял ключ | Скопировать ключ целиком или создать новый |
-| Google не смог обратиться к MPData | Проверить, что вы разрешили скрипту доступ, и повторить так же |
+| Google не смог обратиться к MPData | Проверить, что вы разрешили скрипту доступ, и повторить через минуту. В списке поменять `A2:A100` на `A2:A101`, для одного товара или поиска увеличить **обновить** на 1, в меню выбрать ту же команду ещё раз |
 | Нужен один столбец с артикулами | Указать диапазон вида `A2:A100` |
 | нет такого товара | Проверить артикул и площадку: один номер на Ozon и Wildberries означает разные товары |
 | нет поля «…» | Выбрать поле из списка в той же ошибке, кредиты за неё не списываются |
@@ -232,8 +230,6 @@ Google отводит формуле 30 секунд, поэтому больш�
 </details>
 
 Остались вопросы? Напишите в [Issues](https://github.com/mpdata-dev/ozon-wildberries-google-sheets/issues) или на support@mpdata.dev, ответим. Ключ не присылайте.
-
-<sub>Товары, артикулы и цифры на картинках и в примере выдуманы.</sub>
 
 *Ozon and Wildberries prices, stock and search in Google Sheets: `=OZON()` and `=WB()` formulas.*
 
