@@ -72,7 +72,7 @@
 2. Откройте файл [`formulas.gs`](formulas.gs), нажмите **Copy raw file** над кодом, вставьте скопированное в редактор и нажмите **Сохранить**.
 3. Обновите страницу с таблицей. Рядом со «Справкой» появится меню **Ozon и WB**. [Создайте ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets) и вставьте его через **Ozon и WB → Вставить ключ**.
 
-Данные даёт наш сервис [mpdata](https://mpdata.dev?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets). Бесплатно 1 000 кредитов в месяц, карта не нужна. Этого хватит, чтобы 10 раз прочитать 100 товаров Wildberries.
+Данные даёт наш сервис [mpdata](https://mpdata.dev?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets). Бесплатно 1 000 кредитов в месяц, без карты. Этого хватит, чтобы 10 раз прочитать 100 товаров Wildberries.
 
 <details>
 <summary><b>Google пишет «Специалисты Google не проверяли это приложение»</b></summary>
