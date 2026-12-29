@@ -68,7 +68,7 @@
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/steps-phone-dark.png"><source media="(max-width: 600px)" srcset="docs/steps-phone-light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.png"><img src="docs/steps-light.png" width="100%" alt="Три шага: откройте Apps Script, вставьте код, обновите таблицу и вставьте ключ"></picture>
 
-1. Откройте таблицу и выберите **Расширения → Apps Script**. Удалите всё, что есть в редакторе.
+1. Откройте таблицу и выберите **Расширения → Apps Script**. Там будет пустая заготовка `myFunction`, удалите её. Если в редакторе уже есть ваш код, не трогайте его и поставьте формулы в новую таблицу.
 2. Откройте файл [`formulas.gs`](formulas.gs), нажмите **Copy raw file** над кодом, вставьте скопированное в редактор и нажмите **Сохранить**.
 3. Обновите страницу с таблицей. Рядом со «Справкой» появится меню **Ozon и WB**. [Создайте ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets) и вставьте его через **Ozon и WB → Вставить ключ**.
 
