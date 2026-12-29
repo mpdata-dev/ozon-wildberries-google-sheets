@@ -233,8 +233,6 @@ Google отводит формуле 30 секунд, поэтому больш�
 
 Остались вопросы? Напишите в [Issues](https://github.com/mpdata-dev/ozon-wildberries-google-sheets/issues) или на support@mpdata.dev, ответим. Ключ не присылайте.
 
-<a href="https://github.com/mpdata-dev/ozon-wb-price-watch"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/next-phone-dark.png"><source media="(max-width: 600px)" srcset="docs/next-phone-light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/next-dark.png"><img src="docs/next-light.png" width="100%" alt="Сообщение в Telegram, когда товар подешевел: для этого есть бот цен Ozon и Wildberries"></picture></a>
-
 <sub>Товары, артикулы и цифры на картинках и в примере выдуманы.</sub>
 
 *Ozon and Wildberries prices, stock and search in Google Sheets: `=OZON()` and `=WB()` formulas.*
