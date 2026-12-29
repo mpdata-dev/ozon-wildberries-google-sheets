@@ -8,8 +8,8 @@
  * Ключ сохраняется один раз: меню «Ozon и WB» появляется после перезагрузки таблицы.
  * Ответы сохраняются на 6 часов, поэтому пересчёт не тратит кредиты повторно.
  *
- * Данные даёт API mpdata, https://mpdata.dev
- * MIT License. Copyright (c) 2026 mpdata, Copyright (c) 2026 Apiguru
+ * Данные даёт API MPData, https://mpdata.dev
+ * MIT License. Copyright (c) 2026 MPData, Copyright (c) 2026 Apiguru
  * Основа: https://github.com/apiguru-app/apiguru-google-sheets
  *
  * @OnlyCurrentDoc
@@ -103,7 +103,7 @@ function onOpen() {
 
 function mpdataSetKey() {
   var ui = SpreadsheetApp.getUi();
-  var answer = ui.prompt('Ключ mpdata',
+  var answer = ui.prompt('Ключ MPData',
     'Ключ даёт 1 000 кредитов в месяц бесплатно, без карты.\n' +
     'Создайте его на ' + MPDATA_KEY_URL + ' и вставьте сюда. Пустое поле удалит сохранённый ключ.\n\n' +
     'Ключ вставляет владелец таблицы: формулы берут только его ключ.',
@@ -167,7 +167,7 @@ function mpdataHelp() {
 function mpdataCheckKey_(key) {
   var answer = mpdataFetch_('/v1/wb/prices?product_ids=key-check', key);
   if (answer.status === 401) {
-    return { accepted: false, text: 'mpdata не принял этот ключ. Скопируйте его целиком или создайте новый: ' +
+    return { accepted: false, text: 'MPData не принял этот ключ. Скопируйте его целиком или создайте новый: ' +
       MPDATA_KEY_URL };
   }
   if (answer.status === 402) {
@@ -546,7 +546,7 @@ function mpdataFetch_(pathAndQuery, key) {
       headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' }, muteHttpExceptions: true
     });
   } catch (e) {
-    throw mpdataError_('Google не смог обратиться к mpdata (' + e.message + ').', { stop: true, temporary: true });
+    throw mpdataError_('Google не смог обратиться к MPData (' + e.message + ').', { stop: true, temporary: true });
   }
   var body;
   try { body = JSON.parse(response.getContentText()); } catch (e) { body = null; }
@@ -577,7 +577,7 @@ function mpdataNoKeyText_() {
 
 function mpdataRefusal_(status, body) {
   if (status === 401) {
-    return mpdataError_('mpdata не принял ключ. Владельцу таблицы нужно вставить его заново: меню «Ozon и WB» → ' +
+    return mpdataError_('MPData не принял ключ. Владельцу таблицы нужно вставить его заново: меню «Ozon и WB» → ' +
       '«Вставить ключ».', { stop: true });
   }
   if (status === 402) {

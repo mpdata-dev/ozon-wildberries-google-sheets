@@ -265,7 +265,7 @@ test('отказ в запросе: текст по-русски и код дл�
 test('нет связи: одна попытка и текст по-русски', () => {
   const s = sheet({ reply: () => { throw new Error('Address unavailable'); } });
   const rows = s.run('WB', [thirty([])]);
-  assert.match(rows[29][0], /^Google не смог обратиться к mpdata \(Address unavailable\)\. Через минуту поменяйте/);
+  assert.match(rows[29][0], /^Google не смог обратиться к MPData \(Address unavailable\)\. Через минуту поменяйте/);
   assert.equal(s.calls.length, 1);
 });
 
@@ -363,7 +363,7 @@ test('меню: сохранить ключ, отказать неверному
   const wrong = sheet({ key: null, promptText: 'wrong' });
   wrong.run('mpdataSetKey');
   assert.equal(wrong.user.getProperty('MPDATA_API_KEY'), null);
-  assert.match(wrong.alerts[0], /^Ключ не сохранён\. mpdata не принял/);
+  assert.match(wrong.alerts[0], /^Ключ не сохранён\. MPData не принял/);
   s.run('mpdataHelp');
   assert.match(s.alerts.at(-1), /поля Ozon: артикул, название, цена, цена по карте/);
 });
