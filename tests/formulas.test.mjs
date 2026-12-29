@@ -1,7 +1,6 @@
 /**
  * Формулы в Node: службы Google подменены, запросы настоящие.
- * Нужен сервер с ответами API 7.0.4 и ключами test, broke (402) и busy (429):
- *   MPDATA_BASE_URL=http://127.0.0.1:18716 node --test tests/
+ * Запуск вместе с учебным сервером: make ci
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
