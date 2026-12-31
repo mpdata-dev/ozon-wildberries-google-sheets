@@ -8,7 +8,7 @@
  * Ключ сохраняется один раз: меню «Ozon и WB» появляется после перезагрузки таблицы.
  * Ответы сохраняются на 6 часов, поэтому пересчёт не тратит кредиты повторно.
  *
- * Данные даёт API MPData, https://mpdata.dev
+ * Данные даёт API MPData, https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets
  * MIT License. Copyright (c) 2026 MPData, Copyright (c) 2026 Apiguru
  * Основа: https://github.com/apiguru-app/apiguru-google-sheets
  *
@@ -16,8 +16,8 @@
  */
 
 var MPDATA_BASE = 'https://api.mpdata.dev';
-var MPDATA_KEY_URL = 'https://app.mpdata.dev/keys?new=1';
-var MPDATA_BILLING_URL = 'https://app.mpdata.dev/billing';
+var MPDATA_KEY_URL = 'https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets';
+var MPDATA_BILLING_URL = 'https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets';
 var MPDATA_CACHE_SECONDS = 6 * 60 * 60;
 var MPDATA_CACHE_MAX_BYTES = 100 * 1024;
 var MPDATA_KEY_PROPERTY = 'MPDATA_API_KEY';
