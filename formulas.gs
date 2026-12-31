@@ -41,10 +41,10 @@ var MPDATA_BOTH = ['ozon', 'wb'];
 var MPDATA_FIELDS = [
   { en: 'id', ru: ['артикул'], prices: MPDATA_BOTH, search: MPDATA_BOTH, read: mpdataId_ },
   { en: 'title', ru: ['название'], prices: MPDATA_BOTH, search: MPDATA_BOTH },
-  { en: 'price', ru: ['цена'], prices: ['wb'], search: ['wb'], read: mpdataPrice_ },
+  { en: 'price', ru: ['цена'], prices: MPDATA_BOTH, search: ['wb'], read: mpdataPrice_ },
   { en: 'special_price', ru: ['цена по карте', 'цена с кошельком'], prices: MPDATA_BOTH, search: MPDATA_BOTH,
     read: mpdataPrice_ },
-  { en: 'special_price_for', ru: ['условие цены'], prices: ['wb'], search: ['wb'], read: mpdataWord_ },
+  { en: 'special_price_for', ru: ['условие цены'], prices: MPDATA_BOTH, search: ['wb'], read: mpdataWord_ },
   { en: 'old_price', ru: ['старая цена'], prices: MPDATA_BOTH, search: MPDATA_BOTH },
   { en: 'price_is_from', ru: ['цена от'], prices: MPDATA_BOTH, search: MPDATA_BOTH },
   { en: 'stock', ru: ['остаток'], prices: MPDATA_BOTH, search: MPDATA_BOTH },
@@ -83,7 +83,7 @@ var MPDATA_WORDS = {
 var MPDATA_UNKNOWN = {
   not_loaded: 'не прочитано',
   not_shown: 'площадка не показывает',
-  failed: 'не прочиталось, повторите позже'
+  failed: 'не прочиталось, повторите через минуту'
 };
 
 // Google пересчитывает формулу, только когда меняется её текст или ячейка, от которой она зависит.
@@ -104,7 +104,7 @@ function onOpen() {
 function mpdataSetKey() {
   var ui = SpreadsheetApp.getUi();
   var answer = ui.prompt('Ключ MPData',
-    'Ключ даёт 1 000 кредитов в месяц бесплатно, без карты.\n' +
+    'Данные даёт MPData. Есть бесплатный тариф, без карты.\n' +
     'Создайте его на ' + MPDATA_KEY_URL + ' и вставьте сюда. Пустое поле удалит сохранённый ключ.\n\n' +
     'Ключ вставляет владелец таблицы: формулы берут только его ключ.',
     ui.ButtonSet.OK_CANCEL);
@@ -401,7 +401,7 @@ function mpdataResolve_(shop, cell) {
 
 function mpdataCachePrefix_(shop) {
   var generation = PropertiesService.getScriptProperties().getProperty(MPDATA_GENERATION_PROPERTY) || '0';
-  return 'mp:' + generation + ':' + shop + ':';
+  return 'mp2:' + generation + ':' + shop + ':';
 }
 
 function mpdataCacheKey_(prefix, kind, id, refresh) {
@@ -571,8 +571,9 @@ function mpdataGet_(path, params) {
 }
 
 function mpdataNoKeyText_() {
-  return 'Нужен бесплатный ключ: 1 000 кредитов в месяц, без карты. Создайте его на ' + MPDATA_KEY_URL +
-    '. Владелец таблицы вставляет его через меню «Ozon и WB» → «Вставить ключ».';
+  return 'Нужен бесплатный ключ. Данные даёт MPData. Есть бесплатный тариф, без карты.\n' +
+    'Создайте ключ на ' + MPDATA_KEY_URL +
+    '\nВладелец таблицы вставляет его через меню «Ozon и WB» → «Вставить ключ».';
 }
 
 function mpdataRefusal_(status, body) {

@@ -105,17 +105,47 @@ test('одна ячейка: значение, а для нескольких п
   assert.equal(s.calls.length, 1, 'остальное пришло из запаса');
 });
 
-test('Ozon: цена по карте приходит с ценами, цена для всех только с карточкой', () => {
+test('Ozon: обычная цена и цена по карте приходят с ценами, поля карточки только с карточкой', () => {
   const s = sheet();
-  assert.deepEqual(s.run('OZON', [2843690447, 'артикул, цена по карте, старая цена']), [[2843690447, 1202, 10000]]);
+  assert.equal(s.run('OZON', [6216642010]), 129990);
+  assert.deepEqual(s.calls, ['/v1/ozon/prices?product_ids=6216642010']);
+  assert.deepEqual(s.run('OZON', [6216642010, 'цена, цена по карте, условие цены']),
+    [[129990, 128690, 'карта Ozon Банка или банка-партнёра']]);
+  assert.equal(s.calls.length, 1, 'повтор из запаса');
   assert.deepEqual(s.run('OZON', [6216642010, 'цена, условие цены, рейтинг, бренд']),
     [[129990, 'карта Ozon Банка или банка-партнёра', 4.9, 'Xiaomi']]);
-  assert.match(s.calls[0], /^\/v1\/ozon\/prices\?product_ids=2843690447$/);
-  assert.match(s.calls[1], /^\/v1\/ozon\/products\/6216642010$/);
-  assert.equal(s.run('OZON', [6216642010, 'остаток']), 19, 'карточка в запасе годится и для цен');
+  assert.equal(s.calls[1], '/v1/ozon/products/6216642010');
+  s.run('OZON', [6216642010, 'цена, бренд']);
   assert.equal(s.calls.length, 2);
-  s.run('OZON', [2843690447, 'условие цены']);
-  assert.match(s.calls[2], /^\/v1\/ozon\/products\/2843690447$/, 'в ценах Ozon условия нет');
+});
+
+test('Ozon: 12 артикулов с обычной ценой читает один запрос цен', () => {
+  const s = sheet({ reply: (url) => json(200, {
+    products: idsIn(url).map((id) => ({ id, availability: 'in_stock', price: Number(id) * 10 })), errors: [], not_read: [],
+  }) });
+  const ids = Array.from({ length: 12 }, (_, i) => [i + 1]);
+  assert.deepEqual(s.run('OZON', [ids, 'цена']), ids.map(([id]) => [id * 10]));
+  assert.equal(s.calls.length, 1);
+  assert.match(s.calls[0], /^\/v1\/ozon\/prices\?/);
+});
+
+test('Ozon: обычная цена не прочиталась: причина вместо цены по карте, в запас не попадает', () => {
+  const failed = { id: '1', availability: 'in_stock', special_price: 90, unknown: { price: 'failed' } };
+  const read = { id: '2', availability: 'in_stock', price: 100, special_price: 80 };
+  const s = sheet({ reply: (url) => json(200, {
+    products: [failed, read].filter(({ id }) => idsIn(url).includes(id)), errors: [], not_read: [],
+  }) });
+  const rows = [['не прочиталось, повторите через минуту', 90], [100, 80]];
+  assert.deepEqual(s.run('OZON', [[[1], [2]], 'цена, цена по карте']), rows);
+  assert.deepEqual(s.run('OZON', [[[1], [2]], 'цена, цена по карте']), rows);
+  assert.deepEqual(s.calls.map((url) => idsIn(BASE + url)), [['1', '2'], ['1']]);
+});
+
+test('запас прежней версии не читается', () => {
+  const s = sheet();
+  s.cached.set('mp:0:ozon:prices:6216642010', JSON.stringify({ price: 'не прочитано' }));
+  assert.equal(s.run('OZON', [6216642010]), 129990);
+  assert.equal(s.calls.length, 1);
 });
 
 test('распроданный товар: причина вместо пустой цены', () => {
@@ -143,8 +173,8 @@ test('30 артикулов: 3 запроса цен по 12, 6 запросов
   s.run('OZON', [thirty([2843690447, 6539482094]), 'наличие']);
   assert.equal(s.calls.length, 3);
 
-  const cards = s.run('OZON', [thirty([6216642010]), 'цена']);
-  assert.deepEqual(cards.slice(0, 2), [[129990], ['нет такого товара на Ozon']]);
+  const cards = s.run('OZON', [thirty([6216642010]), 'рейтинг']);
+  assert.deepEqual(cards.slice(0, 2), [[4.9], ['нет такого товара на Ozon']]);
   assert.deepEqual(s.calls.slice(3).map((url) => url.split('?')[0].split('/').pop().split(',').length), [5, 5, 5, 5, 5, 5]);
 });
 
@@ -193,7 +223,7 @@ test('опечатка в поле: ошибка до запроса', () => {
 
 test('нет ключа, 401 и 402: понятный текст, после отказа новых запросов нет', () => {
   const none = sheet({ key: null });
-  assert.throws(() => none.run('WB', [152540730]), /1 000 кредитов в месяц, без карты.*keys\?new=1/);
+  assert.throws(() => none.run('WB', [152540730]), /Данные даёт MPData\. Есть бесплатный тариф, без карты\.\n.*keys\?new=1/);
   assert.equal(none.calls.length, 0);
 
   const wrong = sheet({ key: 'wrong' });
@@ -246,7 +276,7 @@ test('not_read: один повтор только для непрочитанн
 test('непрочитанное поле названо и не попадает в запас', () => {
   const product = { id: '1', availability: 'in_stock', unknown: { price: 'failed' } };
   const s = sheet({ reply: () => json(200, { products: [product], errors: [], not_read: [] }) });
-  assert.equal(s.run('WB', [1]), 'не прочиталось, повторите позже');
+  assert.equal(s.run('WB', [1]), 'не прочиталось, повторите через минуту');
   assert.equal(s.cached.size, 0);
 });
 
@@ -295,7 +325,7 @@ test('место в поиске берётся из ответа: с пропу
 test('фото приходит от каждого метода', () => {
   const s = sheet();
   for (const [name, args] of [['WB', [152540730, 'фото']], ['WB', [152540730, 'категория, фото']],
-    ['OZON', [2843690447, 'фото']], ['OZON', [6216642010, 'цена, фото']], ['OZON_SEARCH', ['наушники', 1, 'фото']],
+    ['OZON', [2843690447, 'фото']], ['OZON', [6216642010, 'бренд, фото']], ['OZON_SEARCH', ['наушники', 1, 'фото']],
     ['WB_SEARCH', ['кружка', 1, 'фото']]]) {
     assert.match([s.run(name, args)].flat(2).at(-1), /^https:\/\/\S+\.(jpg|webp)$/);
   }

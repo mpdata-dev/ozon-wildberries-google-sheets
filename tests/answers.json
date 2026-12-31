@@ -191,6 +191,22 @@
   "prices": {
    "products": [
     {
+     "id": "6216642010",
+     "title": "Xiaomi Смартфон 18 Pro Ростест (EAC) 12/512 ГБ, Nano-SIM, eSIM, синий",
+     "price": 129990,
+     "special_price": 128690,
+     "special_price_for": "partner_banks",
+     "old_price": 139990,
+     "price_is_from": false,
+     "stock": 19,
+     "stock_precision": "approximate",
+     "availability": "in_stock",
+     "image_urls": [
+      "https://ir.ozone.ru/s3/multimedia-1-b/21519957323.jpg"
+     ],
+     "url": "https://www.ozon.ru/product/6216642010/"
+    },
+    {
      "id": "2843690447",
      "title": "Пижама Eriman Time мужская с брюками новогодняя",
      "special_price": 1202,
