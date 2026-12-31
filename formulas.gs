@@ -250,7 +250,7 @@ function mpdataProducts_(shop, input, rawFields, refresh) {
   var inPrices = fields.every(function (f) { return !f || f.prices.indexOf(shop) >= 0; });
   var ids = wanted.filter(function (w) { return w && w.id; }).map(function (w) { return w.id; });
   var advice = isRange ? MPDATA_REPEAT_RANGE : mpdataRepeatOne_(MPDATA_FORMULAS[shop] + '(артикул; поля', refresh);
-  var records = ids.length ? mpdataRecords_(shop, ids, inPrices ? 'prices' : 'cards', refresh, advice) : {};
+  var records = ids.length ? mpdataRecords_(shop, ids, fields, inPrices ? 'prices' : 'cards', refresh, advice) : {};
 
   if (!isRange) {
     var only = wanted[0];
@@ -351,13 +351,18 @@ function mpdataCompact_(product, common) {
     var why = unknown[name] || (common || {})[name];
     if (value === undefined && why) {
       record[f.en] = f.lost || MPDATA_UNKNOWN[why] || MPDATA_UNKNOWN.failed;
-      if (why === 'failed') record.failed = true;
+      if (why !== 'not_shown') (record.unread = record.unread || []).push(f.en);
       return;
     }
     if (value !== undefined && f.read) value = f.read(value, product);
     record[f.en] = value === undefined || value === null ? '' : value;
   });
   return record;
+}
+
+/** Прочитано ли всё, что просит формула. Только такая запись годится из запаса и попадает в него. */
+function mpdataIsRead_(record, fields) {
+  return !fields.some(function (f) { return f && (record.unread || []).indexOf(f.en) >= 0; });
 }
 
 /** Числом, чтобы MATCH и VLOOKUP находили артикул из соседней ячейки. */
@@ -425,7 +430,7 @@ function mpdataPutAll_(cache, values) {
 }
 
 /** Записи по артикулам: из сохранённых ответов или пачками, method: prices или cards. advice: как повторить чтение. */
-function mpdataRecords_(shop, ids, method, refresh, advice) {
+function mpdataRecords_(shop, ids, fields, method, refresh, advice) {
   var cache = CacheService.getScriptCache();
   var prefix = mpdataCachePrefix_(shop);
   function keyOf(kind, id) { return mpdataCacheKey_(prefix, kind, id, refresh); }
@@ -437,8 +442,9 @@ function mpdataRecords_(shop, ids, method, refresh, advice) {
   })));
   var out = {};
   var queue = unique.filter(function (id) {
-    var hit = kinds.map(function (kind) { return hits[keyOf(kind, id)]; }).filter(Boolean)[0];
-    if (hit) out[id] = JSON.parse(hit);
+    var hit = kinds.map(function (kind) { return JSON.parse(hits[keyOf(kind, id)] || 'null'); })
+      .filter(function (record) { return record && mpdataIsRead_(record, fields); })[0];
+    if (hit) out[id] = hit;
     return !hit;
   });
 
@@ -463,7 +469,7 @@ function mpdataRecords_(shop, ids, method, refresh, advice) {
     (body.products || []).forEach(function (product) {
       var record = mpdataCompact_(product, body.unknown);
       out[product.id] = record;
-      if (!record.failed) fresh[keyOf(method, product.id)] = record;
+      if (mpdataIsRead_(record, fields)) fresh[keyOf(method, product.id)] = record;
     });
     (body.errors || []).forEach(function (problem) {
       var record = mpdataIdProblem_(shop, problem.code);

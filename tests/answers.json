@@ -210,6 +210,7 @@
      "id": "2843690447",
      "title": "Пижама Eriman Time мужская с брюками новогодняя",
      "special_price": 1202,
+     "special_price_for": "partner_banks",
      "old_price": 10000,
      "price_is_from": false,
      "stock": 214,
@@ -222,8 +223,7 @@
      ],
      "url": "https://www.ozon.ru/product/2843690447/",
      "unknown": {
-      "price": "not_loaded",
-      "special_price_for": "not_loaded",
+      "price": "failed",
       "brand": "not_loaded",
       "options": "not_loaded",
       "seller": "not_loaded"
@@ -233,6 +233,7 @@
      "id": "6539482094",
      "title": "Бокалы для шампанского 6 шт., 260 мл хрустальные GOOD SALE новогодние",
      "special_price": 2428,
+     "special_price_for": "partner_banks",
      "old_price": 4502,
      "price_is_from": false,
      "stock": 284,
@@ -245,8 +246,7 @@
      ],
      "url": "https://www.ozon.ru/product/6539482094/",
      "unknown": {
-      "price": "not_loaded",
-      "special_price_for": "not_loaded",
+      "price": "failed",
       "brand": "not_loaded",
       "options": "not_loaded",
       "seller": "not_loaded"

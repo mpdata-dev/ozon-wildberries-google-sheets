@@ -139,6 +139,11 @@ test('Ozon: обычная цена не прочиталась: причина 
   assert.deepEqual(s.run('OZON', [[[1], [2]], 'цена, цена по карте']), rows);
   assert.deepEqual(s.run('OZON', [[[1], [2]], 'цена, цена по карте']), rows);
   assert.deepEqual(s.calls.map((url) => idsIn(BASE + url)), [['1', '2'], ['1']]);
+  assert.deepEqual(s.run('OZON', [1, 'цена по карте']), 90);
+  assert.deepEqual(s.run('OZON', [1, 'цена по карте']), 90);
+  assert.equal(s.calls.length, 3, 'запрошенное прочитано: запись берётся из запаса');
+  assert.equal(s.run('OZON', [1]), 'не прочиталось, повторите через минуту');
+  assert.equal(s.calls.length, 4, 'обычной цены в этой записи нет: читает заново');
 });
 
 test('запас прежней версии не читается', () => {
@@ -278,6 +283,14 @@ test('непрочитанное поле названо и не попадае�
   const s = sheet({ reply: () => json(200, { products: [product], errors: [], not_read: [] }) });
   assert.equal(s.run('WB', [1]), 'не прочиталось, повторите через минуту');
   assert.equal(s.cached.size, 0);
+});
+
+test('пропущенное в ответе цен поле не попадает в запас', () => {
+  const product = { id: '1', availability: 'in_stock', special_price: 90, unknown: { price: 'not_loaded' } };
+  const s = sheet({ reply: () => json(200, { products: [product], errors: [], not_read: [] }) });
+  assert.equal(s.run('OZON', [1]), 'не прочитано');
+  s.run('OZON', [1]);
+  assert.equal(s.calls.length, 2);
 });
 
 test('сбой сервиса и ответ не в JSON', () => {
