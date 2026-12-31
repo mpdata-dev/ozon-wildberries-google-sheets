@@ -68,9 +68,9 @@
 
 1. Откройте таблицу и выберите **Расширения → Apps Script**. Там будет пустая заготовка `myFunction`, удалите её. Если в редакторе уже есть ваш код, не трогайте его и поставьте формулы в новую таблицу.
 2. Откройте файл [`formulas.gs`](formulas.gs), нажмите **Copy raw file** над кодом, вставьте скопированное в редактор и нажмите **Сохранить**.
-3. Обновите страницу с таблицей. Рядом со «Справкой» появится меню **Ozon и WB**. [Создайте ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets) и вставьте его через **Ozon и WB → Вставить ключ**.
+3. Обновите страницу с таблицей. Рядом со «Справкой» появится меню **Ozon и WB**. [Создайте ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets) и вставьте его через **Ozon и WB → Вставить ключ**.
 
-Данные даёт [MPData](https://mpdata.dev?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets). Есть бесплатный тариф, без карты.
+Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets). Есть бесплатный тариф, без карты.
 
 <details>
 <summary><b>Google пишет «Специалисты Google не проверяли это приложение»</b></summary>
@@ -185,7 +185,7 @@
 | Текст | Что делать |
 |---|---|
 | Нужен бесплатный ключ | Владельцу таблицы выбрать **Ozon и WB → Вставить ключ**, затем поменять в формуле `A2:A100` на `A2:A101` |
-| Лимит закончился («Не хватает…») | Посмотреть в кабинете на странице [«Оплата»](https://app.mpdata.dev/billing?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-google-sheets), когда он обновится |
+| Лимит закончился («Не хватает…») | Посмотреть в кабинете на странице [«Оплата»](https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets), когда он обновится |
 | Слишком много запросов сразу, данные сейчас не пришли, не успели прочитать | Через минуту поменять `A2:A100` на `A2:A101`. В формуле для одного товара или поиска поменять **обновить** |
 | не прочиталось, повторите через минуту; не прочитано (в `OZON` и `WB`) | Через минуту поменять `A2:A100` на `A2:A101`, для одного товара поменять **обновить**. |
 | не прочитано или не прочиталось в поиске | Через минуту поменять **обновить**: поиск прочитается заново. Если у товара всё равно «не прочитано», например бренд, узнайте его по артикулу: `=OZON(артикул; "бренд")` |
