@@ -237,7 +237,7 @@ test('нет ключа, 401 и 402: понятный текст, после о�
   const broke = sheet({ key: 'broke' });
   const rows = broke.run('WB', [thirty([152540730]), 'цена']);
   assert.equal(rows.length, 30);
-  assert.ok(rows.every(([cell]) => /Не хватает кредитов: запросу нужно 1, осталось 0/.test(cell)));
+  assert.ok(rows.every(([cell]) => /^Не хватает кредитов\. Владельцу таблицы нужно докупить: https:\/\/app\.mpdata\.dev\/billing\?/.test(cell)));
   assert.equal(broke.calls.length, 1);
   assert.equal(broke.cached.size, 0);
 });
@@ -406,6 +406,11 @@ test('меню: сохранить ключ, отказать неверному
   wrong.run('mpdataSetKey');
   assert.equal(wrong.user.getProperty('MPDATA_API_KEY'), null);
   assert.match(wrong.alerts[0], /^Ключ не сохранён\. MPData не принял/);
+
+  const broke = sheet({ key: null, promptText: 'broke' });
+  broke.run('mpdataSetKey');
+  assert.equal(broke.user.getProperty('MPDATA_API_KEY'), 'broke');
+  assert.match(broke.alerts[0], /^Ключ сохранён и работает\. Не хватает кредитов\. Докупить: https:\/\/app\.mpdata\.dev\/billing\?/);
   s.run('mpdataHelp');
   assert.match(s.alerts.at(-1), /поля Ozon: артикул, название, цена, цена по карте/);
 });

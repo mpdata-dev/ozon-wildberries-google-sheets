@@ -161,7 +161,7 @@ function mpdataHelp() {
 }
 
 /**
- * Артикул тут неверный: ключ сервис проверяет раньше артикула.
+ * Артикул `key-check` неверный намеренно: сервис проверяет ключ раньше артикула, настоящий товар не нужен.
  * Возвращает {accepted, text}. Текст о принятом ключе продолжает фразу «Ключ …».
  */
 function mpdataCheckKey_(key) {
@@ -171,7 +171,7 @@ function mpdataCheckKey_(key) {
       MPDATA_KEY_URL };
   }
   if (answer.status === 402) {
-    return { accepted: true, text: 'работает, но кредиты закончились. Докупить: ' + MPDATA_BILLING_URL };
+    return { accepted: true, text: 'работает. Не хватает кредитов. Докупить: ' + MPDATA_BILLING_URL };
   }
   if (answer.status !== 200 && answer.status !== 429) {
     return { accepted: false, text: 'Проверить ключ не удалось: сервис ответил ошибкой ' + answer.status +
@@ -588,9 +588,7 @@ function mpdataRefusal_(status, body) {
       '«Вставить ключ».', { stop: true });
   }
   if (status === 402) {
-    var numbers = typeof body.credits_required === 'number' && typeof body.credits_remaining === 'number'
-      ? ': запросу нужно ' + body.credits_required + ', осталось ' + body.credits_remaining : '';
-    return mpdataError_('Не хватает кредитов' + numbers + '. Докупить: ' + MPDATA_BILLING_URL, { stop: true });
+    return mpdataError_('Не хватает кредитов. Владельцу таблицы нужно докупить: ' + MPDATA_BILLING_URL, { stop: true });
   }
   if (status === 429) {
     return mpdataError_('Слишком много запросов сразу.', { stop: true, temporary: true });
