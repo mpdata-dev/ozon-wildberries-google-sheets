@@ -6,7 +6,7 @@
  *   =WB_SEARCH("кружка"; 10; "артикул, название, цена")
  *
  * Ключ сохраняется один раз: меню «Ozon и WB» появляется после перезагрузки таблицы.
- * Ответы сохраняются на 6 часов, поэтому пересчёт не тратит кредиты повторно.
+ * Ответы сохраняются на 6 часов.
  *
  * Данные даёт API MPData, https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-google-sheets
  * MIT License. Copyright (c) 2026 MPData, Copyright (c) 2026 Apiguru
@@ -143,7 +143,7 @@ function mpdataClearCache() {
   var generation = Number(props.getProperty(MPDATA_GENERATION_PROPERTY) || 0) + 1;
   props.setProperty(MPDATA_GENERATION_PROPERTY, String(generation));
   SpreadsheetApp.getUi().alert('Сохранённые данные удалены. Чтобы прочитать свежие, поменяйте в формуле «обновить», ' +
-    'например =OZON(A2:A100; "цена"; 2).\n\nЗа весь список кредиты спишутся заново.');
+    'например =OZON(A2:A100; "цена"; 2).');
 }
 
 function mpdataHelp() {
@@ -161,7 +161,7 @@ function mpdataHelp() {
 }
 
 /**
- * Неверный артикул ничего не стоит, а ключ сервис проверяет раньше артикула.
+ * Артикул `key-check` неверный намеренно: сервис проверяет ключ раньше артикула, настоящий товар не нужен.
  * Возвращает {accepted, text}. Текст о принятом ключе продолжает фразу «Ключ …».
  */
 function mpdataCheckKey_(key) {
@@ -171,7 +171,7 @@ function mpdataCheckKey_(key) {
       MPDATA_KEY_URL };
   }
   if (answer.status === 402) {
-    return { accepted: true, text: 'работает, но кредиты закончились: ' + MPDATA_BILLING_URL };
+    return { accepted: true, text: 'работает. Не хватает кредитов. Докупить: ' + MPDATA_BILLING_URL };
   }
   if (answer.status !== 200 && answer.status !== 429) {
     return { accepted: false, text: 'Проверить ключ не удалось: сервис ответил ошибкой ' + answer.status +
@@ -306,7 +306,7 @@ function mpdataPlain_(name) {
   return String(name).trim().toLowerCase().replace(/ё/g, 'е').replace(/[\s_]+/g, ' ');
 }
 
-/** Поля формулы, null для пустого заголовка. Проверяются до запроса: за опечатку кредиты не списываются. */
+/** Поля формулы, null для пустого заголовка. Проверяются до запроса. */
 function mpdataFields_(shop, raw, fallback, isSearch) {
   var names = Array.isArray(raw) ? [].concat.apply([], raw).map(String)
     : String(raw || '').split(/[,;]/).filter(function (name) { return name.trim(); });
@@ -577,7 +577,7 @@ function mpdataGet_(path, params) {
 }
 
 function mpdataNoKeyText_() {
-  return 'Нужен бесплатный ключ. Данные даёт MPData. Есть бесплатный тариф, без карты.\n' +
+  return 'Нужен ключ. Данные даёт MPData. Есть бесплатный тариф, без карты.\n' +
     'Создайте ключ на ' + MPDATA_KEY_URL +
     '\nВладелец таблицы вставляет его через меню «Ozon и WB» → «Вставить ключ».';
 }
@@ -588,9 +588,7 @@ function mpdataRefusal_(status, body) {
       '«Вставить ключ».', { stop: true });
   }
   if (status === 402) {
-    var numbers = typeof body.credits_required === 'number' && typeof body.credits_remaining === 'number'
-      ? ': запросу нужно ' + body.credits_required + ', осталось ' + body.credits_remaining : '';
-    return mpdataError_('Не хватает кредитов' + numbers + '. Когда придут новые бесплатные, видно здесь: ' + MPDATA_BILLING_URL, { stop: true });
+    return mpdataError_('Не хватает кредитов. Владельцу таблицы нужно докупить: ' + MPDATA_BILLING_URL, { stop: true });
   }
   if (status === 429) {
     return mpdataError_('Слишком много запросов сразу.', { stop: true, temporary: true });
